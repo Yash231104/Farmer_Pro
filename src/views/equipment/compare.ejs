@@ -1,0 +1,32 @@
+<h1 class="mb-3">Compare Equipment</h1>
+<% if (!list.length) { %>
+  <p class="text-muted">No items added yet.</p>
+<% } else { %>
+  <div class="table-responsive">
+    <table class="table table-bordered align-middle">
+      <thead>
+        <tr>
+          <th>Field</th>
+          <% list.forEach(i => { %><th><a href="/equipment/<%= i.slug %>"><%= i.title %></a></th><% }) %>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th>Price</th><% list.forEach(i => { %><td>₹<%= i.price %></td><% }) %></tr>
+        <tr><th>Subsidy</th><% list.forEach(i => { %><td><%= i.subsidy %>%</td><% }) %></tr>
+        <tr>
+          <th>Top Features</th>
+          <% list.forEach(i => { %>
+            <td>
+              <ul class="mb-0">
+                <% (i.features || []).slice(0,5).forEach(f => { %><li><%= f %></li><% }) %>
+              </ul>
+            </td>
+          <% }) %>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <form action="/equipment/compare/clear" method="post">
+    <button class="btn btn-outline-danger">Clear Compare</button>
+  </form>
+<% } %>

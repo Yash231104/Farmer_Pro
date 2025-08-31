@@ -1,0 +1,40 @@
+<h1>Add Equipment</h1>
+<form action="/equipment" method="post" enctype="multipart/form-data" class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label">Title</label>
+    <input name="title" class="form-control" required>
+  </div>
+  <div class="col-md-3">
+    <label class="form-label">Price (INR)</label>
+    <input type="number" name="price" class="form-control" required>
+  </div>
+  <div class="col-md-3">
+    <label class="form-label">Subsidy (%)</label>
+    <input type="number" name="subsidy" class="form-control" value="0" min="0" max="100">
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Category</label>
+    <select name="category" class="form-select">
+      <option>Tractor</option><option>Harvester</option><option>Seeder</option><option>Irrigation</option><option>Soil</option><option>Other</option>
+    </select>
+  </div>
+  <div class="col-12">
+    <label class="form-label">Description</label>
+    <textarea name="description" rows="4" class="form-control" required></textarea>
+  </div>
+  <div class="col-12">
+    <label class="form-label">Features (one per line)</label>
+    <textarea name="features" rows="5" class="form-control"></textarea>
+  </div>
+  <div class="col-12">
+    <label class="form-label">Images (up to 5)</label>
+    <input type="file" name="images" class="form-control" accept="image/*" multiple>
+  </div>
+  <div class="col-12">
+    <label class="form-label">YouTube Video URL (optional)</label>
+    <input name="videoUrl" class="form-control" placeholder="https://www.youtube.com/watch?v=...">
+  </div>
+  <div class="col-12">
+    <button class="btn btn-success">Create</button>
+  </div>
+</form>

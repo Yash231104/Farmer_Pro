@@ -1,0 +1,47 @@
+<h1>Your Cart</h1>
+<% if (!cart.length) { %>
+  <p class="text-muted">Your cart is empty.</p>
+<% } else { %>
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr><th>Item</th><th>Price</th><th>Subsidy</th><th>Qty</th><th>Subtotal</th><th></th></tr>
+      </thead>
+      <tbody>
+        <% cart.forEach(i => { const subtotal = i.qty * i.price * (1 - (i.subsidy||0)/100); %>
+          <tr>
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <img src="<%= i.image || '/public/img/placeholder.png' %>" width="60" class="rounded">
+                <a href="/equipment/<%= i.slug %>"><%= i.title %></a>
+              </div>
+            </td>
+            <td>₹<%= i.price %></td>
+            <td><%= i.subsidy %>%</td>
+            <td>
+              <form action="/cart/update/<%= i.slug %>" method="post" class="d-flex gap-2">
+                <input type="number" name="qty" value="<%= i.qty %>" min="1" class="form-control" style="max-width:100px">
+                <button class="btn btn-outline-secondary btn-sm">Update</button>
+              </form>
+            </td>
+            <td><%= formatCurrency(subtotal) %></td>
+            <td>
+              <form action="/cart/remove/<%= i.slug %>" method="post">
+                <button class="btn btn-outline-danger btn-sm">Remove</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <div class="d-flex justify-content-between">
+    <a href="/equipment" class="btn btn-light">&larr; Continue Shopping</a>
+    <div>
+      <h4 class="mb-3">Total: <%= formatCurrency(total) %></h4>
+      <form action="/orders/checkout" method="post">
+        <button class="btn btn-success btn-lg">Place Order</button>
+      </form>
+    </div>
+  </div>
+<% } %>

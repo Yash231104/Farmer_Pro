@@ -1,0 +1,34 @@
+<h1>Edit <%= item.title %></h1>
+<form action="/equipment/<%= item.slug %>?_method=PUT" method="post" enctype="multipart/form-data" class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label">Title</label>
+    <input name="title" class="form-control" value="<%= item.title %>" required>
+  </div>
+  <div class="col-md-3">
+    <label class="form-label">Price (INR)</label>
+    <input type="number" name="price" class="form-control" value="<%= item.price %>" required>
+  </div>
+  <div class="col-md-3">
+    <label class="form-label">Subsidy (%)</label>
+    <input type="number" name="subsidy" class="form-control" value="<%= item.subsidy %>" min="0" max="100">
+  </div>
+  <div class="col-12">
+    <label class="form-label">Description</label>
+    <textarea name="description" rows="4" class="form-control"><%= item.description %></textarea>
+  </div>
+  <div class="col-12">
+    <label class="form-label">Features (one per line)</label>
+    <textarea name="features" rows="5" class="form-control"><%= (item.features || []).join('\n') %></textarea>
+  </div>
+  <div class="col-12">
+    <label class="form-label">Add Images</label>
+    <input type="file" name="images" class="form-control" accept="image/*" multiple>
+  </div>
+  <div class="col-12">
+    <label class="form-label">YouTube Video URL (optional)</label>
+    <input name="videoUrl" class="form-control" value="<%= item.videoUrl %>">
+  </div>
+  <div class="col-12">
+    <button class="btn btn-success">Save</button>
+  </div>
+</form>
